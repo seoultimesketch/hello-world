@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서울의 시간을 그리다 — 독립책방</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F4EE',
+            paperDark: '#EFEAE0',
+            ink: '#262320',
+            inkSoft: '#5A534C',
+            accent: '#6B5B4B',
+            accentLight: '#8C7A6B',
+            line: '#E5DFD5',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 은은한 한지 질감 배경 패턴 */
+    body {
+      background-color: #F7F4EE;
+      color: #262320;
+      font-family: 'Noto Sans KR', sans-serif;
+      background-image: radial-gradient(rgba(107, 91, 75, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 스크롤 페이드인 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F4EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D7CFC2;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-accent/15 selection:text-ink overflow-x-hidden">
+
+  <!-- 상단 고정 헤더 -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-paper/85 backdrop-blur-md border-b border-line/70">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- 로고 -->
+      <a href="#hero" class="font-serif text-lg sm:text-xl tracking-tight text-ink hover:text-accent transition-colors flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-accent/80" aria-hidden="true"></span>
+        <span>서울의 시간을 그리다</span>
+      </a>
+
+      <!-- 데스크톱 내비게이션 -->
+      <nav class="hidden sm:flex items-center gap-8 text-sm tracking-wide text-inkSoft" aria-label="주요 메뉴">
+        <a href="#about" class="nav-link hover:text-ink transition-colors py-1">소개</a>
+        <a href="#schedule" class="nav-link hover:text-ink transition-colors py-1">일정</a>
+        <a href="#reserve" class="nav-link hover:text-ink transition-colors py-1">예약</a>
+        <a href="#connect" class="nav-link hover:text-ink transition-colors py-1">연결</a>
+      </nav>
+
+      <!-- 모바일 메뉴 버튼 -->
+      <button id="mobile-menu-btn" type="button" class="sm:hidden p-2 -mr-2 text-inkSoft hover:text-ink transition-colors" aria-label="메뉴 열기" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden sm:hidden bg-paper border-b border-line px-5 pb-5 pt-2">
+      <nav class="flex flex-col gap-3 text-sm text-inkSoft">
+        <a href="#about" class="mobile-nav-link py-2 border-b border-line/60 hover:text-ink">소개</a>
+        <a href="#schedule" class="mobile-nav-link py-2 border-b border-line/60 hover:text-ink">일정</a>
+        <a href="#reserve" class="mobile-nav-link py-2 border-b border-line/60 hover:text-ink">예약</a>
+        <a href="#connect" class="mobile-nav-link py-2 hover:text-ink">연결</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 섹션 1: 히어로 -->
+    <section id="hero" class="relative min-h-[88vh] sm:min-h-[92vh] flex items-center pt-24 pb-20 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto w-full text-center reveal is-visible">
+        <!-- 은은한 한옥 창살 모티프 SVG -->
+        <div class="flex justify-center mb-10 opacity-70" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="36" height="36" rx="2" stroke="#8C7A6B" stroke-width="1" />
+            <line x1="24" y1="6" x2="24" y2="42" stroke="#8C7A6B" stroke-width="0.8" />
+            <line x1="6" y1="24" x2="42" y2="24" stroke="#8C7A6B" stroke-width="0.8" />
+            <rect x="14" y="14" width="20" height="20" stroke="#8C7A6B" stroke-width="0.6" />
+          </svg>
+        </div>
+
+        <p class="text-xs sm:text-sm tracking-[0.22em] text-accentLight mb-6 font-light">
+          SEOUL · HANOK INDEPENDENT BOOKSTORE
+        </p>
+
+        <h1 class="font-serif text-3xl sm:text-5xl md:text-[3.25rem] font-normal leading-[1.35] sm:leading-[1.38] tracking-tight text-ink mb-7">
+          오래된 골목의 결,<br class="hidden sm:block" />
+          천천히 머무는 문장들
+        </h1>
+
+        <p class="text-sm sm:text-base text-inkSoft font-light leading-[1.9] max-w-xl mx-auto mb-12">
+          책방 서울의 시간을 그리다는 독서와 기록,<br class="sm:hidden" />
+          느슨한 대화가 흐르는 작은 공간입니다.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+          <a href="#schedule" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-accent text-paper text-sm tracking-wide hover:bg-ink transition-colors duration-300">
+            이번 주 일정 보기
+          </a>
+          <a href="#reserve" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-accent/40 text-accent text-sm tracking-wide hover:border-ink hover:text-ink transition-colors duration-300 bg-paper/60">
+            모임·대관 예약하기
+          </a>
+        </div>
+      </div>
+
+      <!-- 하단 스크롤 안내 -->
+      <a href="#about" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 text-[11px] tracking-[0.2em] text-accentLight/80 hover:text-accent transition-colors" aria-label="소개 섹션으로 이동">
+        <span>SCROLL</span>
+        <span class="w-px h-7 bg-accentLight/40"></span>
+      </a>
+    </section>
+
+    <!-- 섹션 2: 소개 -->
+    <section id="about" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-line/80">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- 좌측 섹션 제목 -->
+          <div class="lg:col-span-4 reveal">
+            <p class="text-xs tracking-[0.2em] text-accentLight mb-3">01 · 소개</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal leading-snug text-ink mb-4">
+              서두르지 않고<br />머무는 시간
+            </h2>
+            <div class="w-10 h-px bg-accent/40"></div>
+          </div>
+
+          <!-- 우측 철학 문단 -->
+          <div class="lg:col-span-8 space-y-6 text-sm sm:text-[15px] text-inkSoft font-light leading-[1.95] reveal">
+            <p>
+              ‘서울의 시간을 그리다’는 빠르게 흘러가는 도시의 속도에서 한 걸음 비켜서,
+              오래된 문장과 나 자신의 생각을 차분히 들여다보는 독립책방입니다.
+              목재의 온기가 남아 있는 작은 공간에서 책장을 넘기는 소리만 조용히 머무르길 바랍니다.
+            </p>
+            <p>
+              이곳에서는 정답을 강요하지 않는 대화를 지향합니다.
+              누군가의 밑줄을 천천히 따라가 보기도 하고, 같은 책을 읽고도 서로 다른 결의 이야기를 나누며
+              각자의 속도로 사유를 이어가는 느슨한 모임을 엽니다.
+            </p>
+            <p class="text-ink/80 font-serif text-[15px] sm:text-base pt-2">
+              “잠시 들러 한 페이지를 읽고 가셔도, 짧은 낙서를 남기고 가셔도 좋습니다.”
+            </p>
+          </div>
+        </div>
+
+        <!-- 3가지 핵심 키워드 카드 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 reveal">
+          <div class="bg-paper/80 border border-line rounded-xl p-7 hover:border-accentLight/60 transition-colors">
+            <span class="font-serif text-xs text-accentLight tracking-widest block mb-4">I</span>
+            <h3 class="font-serif text-lg text-ink mb-3">책과 기록</h3>
+            <p class="text-sm text-inkSoft font-light leading-relaxed">
+              시간이 지나도 다시 펼쳐보고 싶은 책들과, 읽고 난 뒤의 감정을 차분히 적는 기록의 시간을 소중히 여깁니다.
+            </p>
+          </div>
+
+          <div class="bg-paper/80 border border-line rounded-xl p-7 hover:border-accentLight/60 transition-colors">
+            <span class="font-serif text-xs text-accentLight tracking-widest block mb-4">II</span>
+            <h3 class="font-serif text-lg text-ink mb-3">느슨한 연대</h3>
+            <p class="text-sm text-inkSoft font-light leading-relaxed">
+              너무 가깝지도, 너무 멀지도 않은 거리에서 서로의 취향과 문장을 존중하며 이어지는 조용한 연결을 지향합니다.
+            </p>
+          </div>
+
+          <div class="bg-paper/80 border border-line rounded-xl p-7 hover:border-accentLight/60 transition-colors">
+            <span class="font-serif text-xs text-accentLight tracking-widest block mb-4">III</span>
+            <h3 class="font-serif text-lg text-ink mb-3">조용한 머무름</h3>
+            <p class="text-sm text-inkSoft font-light leading-relaxed">
+              서대문구 주택가 골목의 차분한 공기 속에서 아무것도 하지 않고 쉬어갈 수 있는 작은 쉼터가 되려 합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 운영 안내 박스 -->
+        <div class="mt-10 bg-paperDark/65 border border-line rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent"></span>
+              <h4 class="font-serif text-base text-ink">공간 운영 안내</h4>
+              <span class="text-[11px] px-2 py-0.5 rounded-full border border-accentLight/30 text-accentLight">예시 · 수정 가능</span>
+            </div>
+            <p class="text-sm text-inkSoft font-light">
+              서울특별시 서대문구 일대 한옥·주택가 감성 골목 (상세 주소는 추후 안내 예정)
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 text-sm text-inkSoft font-light border-t md:border-t-0 md:border-l border-line pt-4 md:pt-0 md:pl-8">
+            <div>
+              <span class="block text-xs text-accentLight mb-1">평일 (화–금)</span>
+              <span class="text-ink">13:00 – 20:00</span>
+            </div>
+            <div>
+              <span class="block text-xs text-accentLight mb-1">주말 (토–일)</span>
+              <span class="text-ink">12:00 – 19:00</span>
+            </div>
+            <div>
+              <span class="block text-xs text-accentLight mb-1">정기 휴무</span>
+              <span class="text-ink">매주 월요일</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 일정 -->
+    <section id="schedule" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-line/80 bg-paperDark/30">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="text-xs tracking-[0.2em] text-accentLight mb-3">02 · 일정</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink">
+              책방의 주간 시간표
+            </h2>
+          </div>
+
+          <!-- 필터 탭 -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="일정 필터">
+            <button type="button" data-filter="all" class="filter-tab active px-4 py-2 rounded-full text-xs sm:text-sm border transition-all bg-accent text-paper border-accent">
+              전체
+            </button>
+            <button type="button" data-filter="open" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm border transition-all bg-paper text-inkSoft border-line hover:border-accentLight/60">
+              OPEN
+            </button>
+            <button type="button" data-filter="group" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm border transition-all bg-paper text-inkSoft border-line hover:border-accentLight/60">
+              모임·토론
+            </button>
+            <button type="button" data-filter="class" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm border transition-all bg-paper text-inkSoft border-line hover:border-accentLight/60">
+              대관·클래스
+            </button>
+          </div>
+        </div>
+
+        <!-- 일정 카드 리스트 (JS 렌더링) -->
+        <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+          <!-- 동적 생성 영역 -->
+        </div>
+
+        <p class="mt-8 text-xs text-accentLight font-light text-center sm:text-left reveal">
+          * 모든 모임 일정 및 정원은 책방 사정에 따라 변경될 수 있으며, 정확한 날짜는 예약 폼에서 선택하실 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 예약 -->
+    <section id="reserve" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-line/80">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs tracking-[0.2em] text-accentLight mb-3">03 · 예약</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4">
+            모임 참여 및 공간 대관
+          </h2>
+          <p class="text-sm text-inkSoft font-light leading-relaxed">
+            아래 항목을 남겨주시면 확인 후 안내 메시지를 보내드립니다.
+          </p>
+        </div>
+
+        <form id="reservation-form" class="bg-paper border border-line rounded-2xl p-6 sm:p-10 space-y-6 shadow-[0_8px_30px_rgba(38,35,32,0.03)] reveal">
+          <!-- 신청 구분 -->
+          <div>
+            <label for="res-type" class="block text-xs tracking-wide text-accent mb-2">신청 구분 <span class="text-accentLight">*</span></label>
+            <select id="res-type" name="type" required class="w-full px-4 py-3 rounded-lg bg-paperDark/40 border border-line text-sm text-ink focus:outline-none focus:border-accent transition-colors">
+              <option value="독서모임 참여">독서모임 참여</option>
+              <option value="비경쟁 독서토론">비경쟁 독서토론</option>
+              <option value="낙서과외">낙서과외</option>
+              <option value="공간 대관">공간 대관</option>
+            </select>
+          </div>
+
+          <!-- 프로그램 선택 & 희망 날짜 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="res-program" class="block text-xs tracking-wide text-accent mb-2">프로그램 선택 <span class="text-accentLight">*</span></label>
+              <select id="res-program" name="program" required class="w-full px-4 py-3 rounded-lg bg-paperDark/40 border border-line text-sm text-ink focus:outline-none focus:border-accent transition-colors">
+                <!-- JS에서 구분에 따라 옵션 갱신 -->
+              </select>
+            </div>
+            <div>
+              <label for="res-date" class="block text-xs tracking-wide text-accent mb-2">희망 날짜 <span class="text-accentLight">*</span></label>
+              <input id="res-date" name="date" type="date" required class="w-full px-4 py-3 rounded-lg bg-paperDark/40 border border-line text-sm text-ink focus:outline-none focus:border-accent transition-colors" />
+            </div>
+          </div>
+
+          <!-- 이름 & 연락처 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="res-name" class="block text-xs tracking-wide text-accent mb-2">이름 <span class="text-accentLight">*</span></label>
+              <input id="res-name" name="name" type="text" required placeholder="성함 또는 별칭" class="w-full px-4 py-3 rounded-lg bg-paperDark/40 border border-line text-sm text-ink placeholder:text-accentLight/60 focus:outline-none focus:border-accent transition-colors" />
+            </div>
+            <div>
+              <label for="res-contact" class="block text-xs tracking-wide text-accent mb-2">연락처 <span class="text-accentLight">*</span></label>
+              <input id="res-contact" name="contact" type="text" required placeholder="010-0000-0000 또는 이메일" class="w-full px-4 py-3 rounded-lg bg-paperDark/40 border border-line text-sm text-ink placeholder:text-accentLight/60 focus:outline-none focus:border-accent transition-colors" />
+            </div>
+          </div>
+
+          <!-- 남기실 말씀 -->
+          <div>
+            <label for="res-message" class="block text-xs tracking-wide text-accent mb-2">남기실 말씀</label>
+            <textarea id="res-message" name="message" rows="4" placeholder="참여 동기나 대관 시 궁금한 점을 편하게 적어주세요." class="w-full px-4 py-3 rounded-lg bg-paperDark/40 border border-line text-sm text-ink placeholder:text-accentLight/60 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full py-3.5 rounded-full bg-accent text-paper text-sm tracking-wide hover:bg-ink transition-colors duration-300">
+              신청 내용 남기기
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 섹션 5: 연결 -->
+    <section id="connect" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-line/80 bg-paperDark/30">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+          <!-- 좌측 타이틀 -->
+          <div class="md:col-span-5 reveal">
+            <p class="text-xs tracking-[0.2em] text-accentLight mb-3">04 · 연결</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-5">
+              골목의 끝에서<br />기다리겠습니다
+            </h2>
+            <p class="text-sm text-inkSoft font-light leading-relaxed mb-8">
+              책방의 소식과 작은 기록들은 아래 채널을 통해 천천히 전하고 있습니다.
+              모임이나 대관에 관해 궁금한 점이 있으시면 언제든 편하게 연락해 주세요.
+            </p>
+
+            <!-- 소셜·문의 버튼 -->
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-copy="instagram.com/seoul_draws_time" class="copy-btn px-4 py-2.5 rounded-full border border-line bg-paper text-xs text-inkSoft hover:border-accent hover:text-ink transition-colors flex items-center gap-2">
+                <span>인스타그램</span>
+                <span class="text-accentLight text-[10px]">복사</span>
+              </button>
+              <button type="button" data-copy="blog.naver.com/seoul_draws_time" class="copy-btn px-4 py-2.5 rounded-full border border-line bg-paper text-xs text-inkSoft hover:border-accent hover:text-ink transition-colors flex items-center gap-2">
+                <span>블로그</span>
+                <span class="text-accentLight text-[10px]">복사</span>
+              </button>
+              <button type="button" data-copy="hello@seouldrawstime.kr" class="copy-btn px-4 py-2.5 rounded-full border border-line bg-paper text-xs text-inkSoft hover:border-accent hover:text-ink transition-colors flex items-center gap-2">
+                <span>이메일</span>
+                <span class="text-accentLight text-[10px]">복사</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 우측 오시는 길 & 운영 시간 카드 -->
+          <div class="md:col-span-7 bg-paper border border-line rounded-2xl p-7 sm:p-9 space-y-6 reveal">
+            <div>
+              <h3 class="font-serif text-base text-ink mb-2">오시는 길</h3>
+              <p class="text-sm text-inkSoft font-light leading-relaxed">
+                서울특별시 서대문구 일대 <span class="text-xs text-accentLight">(예시 주소 — 실제 주소로 수정 가능)</span>
+              </p>
+              <p class="text-xs text-accentLight font-light mt-1.5 leading-relaxed">
+                지하철역에서 도보 8~10분 거리, 조용한 주택가 골목 안쪽에 자리해 있습니다.
+                주차 공간이 따로 마련되어 있지 않아 가급적 대중교통 이용을 권장합니다.
+              </p>
+            </div>
+
+            <div class="h-px bg-line"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm font-light">
+              <div>
+                <h4 class="font-serif text-sm text-ink mb-2">운영 시간</h4>
+                <ul class="space-y-1 text-inkSoft text-xs sm:text-sm">
+                  <li>화 – 금 : 13:00 – 20:00</li>
+                  <li>토 – 일 : 12:00 – 19:00</li>
+                  <li class="text-accentLight">월요일 정기 휴무</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-serif text-sm text-ink mb-2">문의 안내</h4>
+                <ul class="space-y-1 text-inkSoft text-xs sm:text-sm">
+                  <li>이메일 : hello@seouldrawstime.kr</li>
+                  <li>인스타 : @seoul_draws_time</li>
+                  <li class="text-accentLight">모임 중에는 답변이 늦을 수 있습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-line py-10 px-5 sm:px-8 bg-paper">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-accentLight">
+      <p class="font-serif tracking-wide">© 서울의 시간을 그리다</p>
+      <nav class="flex items-center gap-6" aria-label="하단 메뉴">
+        <a href="#about" class="hover:text-ink transition-colors">소개</a>
+        <a href="#schedule" class="hover:text-ink transition-colors">일정</a>
+        <a href="#reserve" class="hover:text-ink transition-colors">예약</a>
+        <a href="#connect" class="hover:text-ink transition-colors">연결</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- 예약 완료 확인 모달 -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-ink/40 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-paper border border-line rounded-2xl max-w-md w-full p-7 sm:p-8 shadow-xl">
+      <p class="text-[11px] tracking-[0.2em] text-accentLight mb-2">신청 확인</p>
+      <h3 id="modal-title" class="font-serif text-xl text-ink mb-3">신청 내역이 접수되었습니다</h3>
+      <p class="text-xs sm:text-sm text-inkSoft font-light leading-relaxed mb-5">
+        남겨주신 내용을 확인하는 데로 연락드리겠습니다. (데모 화면으로 실제 전송은 이루어지지 않습니다.)
+      </p>
+
+      <div id="modal-summary" class="bg-paperDark/60 border border-line rounded-xl p-4 space-y-2 text-xs sm:text-sm mb-6">
+        <!-- JS 요약 삽입 -->
+      </div>
+
+      <button id="close-modal-btn" type="button" class="w-full py-3 rounded-full bg-accent text-paper text-sm hover:bg-ink transition-colors">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <!-- 복사 완료 토스트 메시지 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-paper text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    클립보드에 복사되었습니다.
+  </div>
+
+  <script>
+    // 주간 일정 데이터
+    const scheduleItems = [
+      {
+        category: 'open',
+        dayTime: '화 – 금 · 13:00 – 20:00',
+        title: 'OPEN (자유 열람 및 책방 운영)',
+        desc: '조용히 책을 고르고, 작은 테이블에 앉아 준비된 문장들을 천천히 읽어보실 수 있습니다.',
+        status: '상시',
+        statusClass: 'bg-paperDark text-accent border-line'
+      },
+      {
+        category: 'group',
+        dayTime: '수요일 · 19:30 – 21:30',
+        title: '느슨한 독서모임',
+        desc: '각자 좋아하는 책을 한 권씩 가져와, 부담 없이 밑줄과 감상을 나누는 저녁 모임입니다.',
+        status: '모집중',
+        statusClass: 'bg-accent/10 text-accent border-accent/25'
+      },
+      {
+        category: 'group',
+        dayTime: '목요일 · 19:30 – 21:30',
+        title: '인문 고전 독서모임',
+        desc: '오래된 고전을 한 챕터씩 함께 읽으며 지금 우리의 삶에 닿는 질문을 차분히 찾아봅니다.',
+        status: '모집중',
+        statusClass: 'bg-accent/10 text-accent border-accent/25'
+      },
+      {
+        category: 'group',
+        dayTime: '토요일 · 15:00 – 17:00',
+        title: '비경쟁 독서토론',
+        desc: '이기고 지는 논쟁 대신, 다른 시선을 경청하며 생각을 넓혀가는 평화로운 대화 시간입니다.',
+        status: '모집중',
+        statusClass: 'bg-accent/10 text-accent border-accent/25'
+      },
+      {
+        category: 'class',
+        dayTime: '일요일 · 14:00 – 16:00',
+        title: '낙서과외',
+        desc: '잘 그리지 않아도 괜찮습니다. 연필과 펜을 들고 머릿속에 떠오른 생각과 풍경을 기록합니다.',
+        status: '예약가능',
+        statusClass: 'bg-paper text-inkSoft border-accentLight/40'
+      },
+      {
+        category: 'class',
+        dayTime: '월요일 · 시간 협의',
+        title: '대관',
+        desc: '소규모 독서모임, 북토크, 조용한 워크숍을 위해 책방 공간을 온전히 비워드립니다.',
+        status: '예약가능',
+        statusClass: 'bg-paper text-inkSoft border-accentLight/40'
+      }
+    ];
+
+    // 일정 카드 렌더링 함수
+    const scheduleListEl = document.getElementById('schedule-list');
+    function renderSchedule(filter = 'all') {
+      const filtered = filter === 'all'
+        ? scheduleItems
+        : scheduleItems.filter(item => item.category === filter);
+
+      scheduleListEl.innerHTML = filtered.map(item => `
+        <article class="bg-paper border border-line rounded-xl p-6 sm:p-7 flex flex-col justify-between hover:border-accentLight/70 transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-xs text-accentLight font-light">${item.dayTime}</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full border ${item.statusClass}">${item.status}</span>
+            </div>
+            <h3 class="font-serif text-lg text-ink mb-2.5">${item.title}</h3>
+            <p class="text-sm text-inkSoft font-light leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-line/70 flex justify-end">
+            <a href="#reserve" class="text-xs text-accent hover:text-ink transition-colors inline-flex items-center gap-1" onclick="preselectProgram('${item.title}')">
+              <span>${item.category === 'open' ? '방문 안내 보기' : '신청하러 가기'}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 필터 탭 이벤트
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('bg-accent', 'text-paper', 'border-accent');
+          t.classList.add('bg-paper', 'text-inkSoft', 'border-line');
+        });
+        tab.classList.remove('bg-paper', 'text-inkSoft', 'border-line');
+        tab.classList.add('bg-accent', 'text-paper', 'border-accent');
+        renderSchedule(tab.dataset.filter);
+      });
+    });
+
+    // 예약 폼 구분별 프로그램 옵션 매핑
+    const programOptions = {
+      '독서모임 참여': ['느슨한 독서모임 (수 19:30)', '인문 고전 독서모임 (목 19:30)'],
+      '비경쟁 독서토론': ['비경쟁 독서토론 (토 15:00)'],
+      '낙서과외': ['낙서과외 (일 14:00)'],
+      '공간 대관': ['종일 대관 (시간 협의)', '반일 대관 (시간 협의)']
+    };
+
+    const typeSelect = document.getElementById('res-type');
+    const programSelect = document.getElementById('res-program');
+
+    function updateProgramOptions() {
+      const list = programOptions[typeSelect.value] || [];
+      programSelect.innerHTML = list.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+    }
+    typeSelect.addEventListener('change', updateProgramOptions);
+
+    // 일정 카드에서 예약 폼으로 이동 시 자동 선택
+    window.preselectProgram = function(title) {
+      if (title.includes('느슨한') || title.includes('인문')) {
+        typeSelect.value = '독서모임 참여';
+      } else if (title.includes('비경쟁')) {
+        typeSelect.value = '비경쟁 독서토론';
+      } else if (title.includes('낙서')) {
+        typeSelect.value = '낙서과외';
+      } else if (title.includes('대관')) {
+        typeSelect.value = '공간 대관';
+      }
+      updateProgramOptions();
+    };
+
+    // 예약 폼 제출 및 모달 표시
+    const form = document.getElementById('reservation-form');
+    const modal = document.getElementById('confirm-modal');
+    const modalSummary = document.getElementById('modal-summary');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const rows = [
+        ['신청 구분', data.get('type')],
+        ['프로그램', data.get('program')],
+        ['희망 날짜', data.get('date')],
+        ['성함', data.get('name')],
+        ['연락처', data.get('contact')]
+      ];
+      if (data.get('message').trim()) {
+        rows.push(['남기실 말씀', data.get('message').trim()]);
+      }
+
+      modalSummary.innerHTML = rows.map(([label, val]) => `
+        <div class="flex justify-between gap-4 border-b border-line/60 last:border-0 pb-1.5 last:pb-0">
+          <span class="text-accentLight shrink-0">${label}</span>
+          <span class="text-ink text-right break-all">${val}</span>
+        </div>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      form.reset();
+      updateProgramOptions();
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 클립보드 복사 (iFrame 호환 execCommand 사용)
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.copy;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(`복사되었습니다: ${text}`);
+        } catch (err) {
+          showToast('복사에 실패했습니다.');
+        }
+        document.body.removeChild(temp);
+      });
+    });
+
+    // 모바일 메뉴 토글
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 스크롤 페이드인 옵저버
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 초기화
+    renderSchedule('all');
+    updateProgramOptions();
+  </script>
+</body>
+</html>
